@@ -1,4 +1,4 @@
-from schemas import (
+from Week1.AiResumeAnalyzer.resumeSchemas import (
     Resume,
     PersonalDetails,
     Skills,
