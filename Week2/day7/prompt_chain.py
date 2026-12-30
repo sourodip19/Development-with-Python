@@ -50,9 +50,12 @@ def ask_llm(system_prompt, user_prompt):
         "content":user_prompt
     }
     messages = [system_message, user_message]
-    response = client.chat.completions.create(model=model, messages=messages)
-    answer = response.choices[0].message.content
-    return answer
+    response = client.chat.completions.create(model=model, messages=messages, stream=True)
+    for chunk in response:
+        answer = chunk.choices[0].delta.content
+        if answer:
+            print(answer,end="",flush=True)
+    
 
 def step1_resume_extract():
     #extract skills from resume
