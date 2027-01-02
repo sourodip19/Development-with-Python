@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Leave Application</title>
+</head>
+<body>
+
+    <h2>Employee Leave Application</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+</body>
+</html>
